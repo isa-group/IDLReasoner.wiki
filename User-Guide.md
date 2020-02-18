@@ -1,6 +1,4 @@
-# Welcome to the IDLReasoner wiki!
-
-## User guide
+# User guide
 
 Requirements:
 * Java 8 or greater
