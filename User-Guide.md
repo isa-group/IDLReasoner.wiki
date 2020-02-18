@@ -1,6 +1,11 @@
 # User guide
 
-Requirements:
+## Index
+* [Requirements](https://github.com/isa-group/IDLReasoner/wiki/User-Guide/_edit#requirements)
+* [Methods](https://github.com/isa-group/IDLReasoner/wiki/User-Guide/_edit#methods)
+
+## Requirements
+
 * Java 8 or greater
 * Maven
 
@@ -101,6 +106,80 @@ Then, we need to create a folder with this directory ./src/test/resources in the
 ``` java
 
 Analyzer analyzer = new Analyzer("oas","no_deps.idl", "./src/test/resources/OAS_test_suite.yaml", "/oneParamBoolean", "get");
-
 ```
+Where the:
+* 1º Parameter is the specification type
+* 2º Parameter is the idl file name
+* 3º Parameter is the API specification path or url
+* 4º Parameter is the path name
+* 5º Parameter is the request type (Get, Post, Put or Delete)
+
+## Methods
+
+### randomRequest
+
+This method will return a random valid requests for the IDL and OAS given, it will return a Map<String, String>, where the key is the parameter and the value is the parameter's value:
+
+``` java
+analyzer.randomRequest();
+```
+
+### allRequests
+
+Returns a list of all the posible request, this method can take a long time if there are many possible solutions
+
+```java
+analyzer.getAllRequest();
+```
+### numberOfRequest
+
+Returns the total number of possible requests to the operation.
+
+```java
+analyzer.numberOfRequest()
+```
+
+### isDeadParameter
+
+This method will say if a parameter is or is not a dead parameter with a boolean.  A parameter is dead if it cannot be included in any valid call to the API.
+
+```java
+analyzer.isDeadParameter("p1");
+```
+### isFaleOptional
+
+This method will say if a parameter, that assumes that the parameter is optional in the Api Specification, is or not a false optional with a boolean. A parameter is false optional if it is required (it must be included in all API calls to satisfy inter-parameter dependencies) despite being defined as optional.
+
+```java
+analyzer.isFalseOptional("p1");
+```
+
+### isValidIDL
+
+This operation will return a boolean indicating whether the API specification is valid or not. An IDL specification is valid if it does not contain dead or false optional parameters.
+
+```java
+analyzer.isValidIDL();
+```
+### validRequest
+
+This method uses a HashMap<String, String>, where the key is the parameter and the value the parameter's value to indicate if the request is valid or not with a boolean. A request is valid if it satisfies all the dependencies of the IDL specification.
+
+```java
+    Map<String, String> request = new HashMap<>();
+    request.put("p1", "false");
+    analyzer.validRequest(request)
+```
+
+### validPartialRequest
+
+This operation is analogous to the previous one but the input request is partial or incomplete, meaning that some other parameters should still be included to make it a full valid request. This operation returns a boolean indicating whether the partial request is valid
+
+```java
+        Map<String, String> partialRequest = new HashMap<>();
+        partialRequest.put("p1", "not boolean");
+        analyzer.validPartialRequest(partialRequest);
+```
+
+
 
