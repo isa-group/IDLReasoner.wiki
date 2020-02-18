@@ -96,7 +96,7 @@ First of all we need to import the idl.jar and the reasoner.jar, available soon 
         </dependency>
 
 ```
-Then, we need to create a folder with this directory ./src/test/resources in the project. There are going to create the .idl files, then we can change this directory. The OAS can be given by a .yaml or .json file or just a url, this is an example of a Reasoner instance:
+Then, we need to create a folder with this directory ./src/test/resources in the project. There will be the .idl files, then we can change this directory. The OAS can be given by a .yaml or .json file or just a url, this is an example of a Reasoner instance:
 
 ``` java
 
