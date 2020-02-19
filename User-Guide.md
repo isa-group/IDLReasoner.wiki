@@ -1,8 +1,8 @@
 # User guide
 
 ## Index
-* [Requirements](https://github.com/isa-group/IDLReasoner/wiki/User-Guide/_edit#requirements)
-* [Methods](https://github.com/isa-group/IDLReasoner/wiki/User-Guide/_edit#methods)
+* [Requirements](https://github.com/isa-group/IDLReasoner/wiki/User-Guide#requirements)
+* [Methods](https://github.com/isa-group/IDLReasoner/wiki/User-Guide#methods)
 
 ## Requirements
 
@@ -104,7 +104,6 @@ First of all we need to import the idl.jar and the reasoner.jar, available soon 
 Then, we need to create a folder with this directory ./src/test/resources in the project. There will be the .idl files, then we can change this directory. The OAS can be given by a .yaml or .json file or just a url, this is an example of a Reasoner instance:
 
 ``` java
-
 Analyzer analyzer = new Analyzer("oas","no_deps.idl", "./src/test/resources/OAS_test_suite.yaml", "/oneParamBoolean", "get");
 ```
 Where the:
@@ -176,9 +175,9 @@ This method uses a HashMap<String, String>, where the key is the parameter and t
 This operation is analogous to the previous one but the input request is partial or incomplete, meaning that some other parameters should still be included to make it a full valid request. This operation returns a boolean indicating whether the partial request is valid
 
 ```java
-        Map<String, String> partialRequest = new HashMap<>();
-        partialRequest.put("p1", "not boolean");
-        analyzer.validPartialRequest(partialRequest);
+    Map<String, String> partialRequest = new HashMap<>();
+    partialRequest.put("p1", "not boolean");
+    analyzer.validPartialRequest(partialRequest);
 ```
 
 
