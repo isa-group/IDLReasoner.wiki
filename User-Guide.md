@@ -3,6 +3,7 @@
 ## Index
 * [Requirements](https://github.com/isa-group/IDLReasoner/wiki/User-Guide#requirements)
 * [Methods](https://github.com/isa-group/IDLReasoner/wiki/User-Guide#methods)
+* [Configuration](https://github.com/isa-group/IDLReasoner/wiki/User-Guide#configuration)
 
 ## Requirements
 
@@ -180,5 +181,19 @@ This operation is analogous to the previous one but the input request is partial
     analyzer.validPartialRequest(partialRequest);
 ```
 
+## Configuration
 
+After the first execution, IDLReasoner will auto-generate a configuration file in .src/main/resources called "idl-resources.properties" 
+
+```
+compiler=Minizinc
+solver=Chuffed
+fileRoute=src/test/resources
+maxResults=100
+
+```
+Compiler: Is the resolutor, currently IDLReasoner only supports Miniznc
+Solver: The compiler is the Minizinc solver, currently Chuffed and CoinBC are the solvers that works
+fileRoute: Is the file route where the IDL files are located
+maxResults: This property is for limit the results for all methods, if you don't want to limit the results, you can leave it blank
 
