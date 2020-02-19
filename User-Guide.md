@@ -192,8 +192,8 @@ fileRoute=src/test/resources
 maxResults=100
 
 ```
-Compiler: Is the resolutor, currently IDLReasoner only supports Miniznc
-Solver: The compiler is the Minizinc solver, currently Chuffed and CoinBC are the solvers that works
-fileRoute: Is the file route where the IDL files are located
-maxResults: This property is for limit the results for all methods, if you don't want to limit the results, you can leave it blank
+* Compiler: Is the resolutor, currently IDLReasoner only supports Miniznc
+* Solver: The compiler is the Minizinc solver, currently Chuffed and CoinBC are the solvers that works
+* fileRoute: Is the file route where the IDL files are located
+* maxResults: This property is for limit the results for all methods, if you don't want to limit the results, you can leave it blank
 
