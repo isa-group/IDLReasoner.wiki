@@ -2,7 +2,7 @@
 
 ## What is IDLReasoner?
 
-IDLReasoner is a CSP-based Java library that allows to programmatically analyse IDL documents. Specifically, IDLReasoner translates input IDL specifications to CSPs using MiniZinc, a constraints solving language designed for modeling optimization problems in a high-level, solver-independent way.
+IDLReasoner is a CSP-based Java library that allows to programmatically analyse IDL documents. Specifically, IDLReasoner translates input IDL specifications to CSPs using [MiniZinc](https://www.minizinc.org), a constraints solving language designed for modeling optimization problems in a high-level, solver-independent way.
 
 ## How can I use it?
 
