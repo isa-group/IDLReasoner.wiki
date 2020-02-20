@@ -1,6 +1,6 @@
 # IDL Language
 
-This language is in inspirated from the input format of the combinaotrial testing tool Pairwise Interdependent Combinatorial Testng (PICT) by Microsoft, where constraints among inputs parameters can be defined using invariants, conditional defitions (if/then/else) logical operators and relational operatrs.
+This language is in inspirited from the input format of the combinatorial testing tool Pairwise Interdependent Combinatorial Testing (PICT) by Microsoft, where constraints among inputs parameters can be defined using invariants, conditional definitions (if/then/else) logical operators and relational operates.
 
 The key elements of the language are terms and predicates. Both of them can evaluate to true or false. A term is an atomic element of the language and can be represented by:
 
@@ -46,7 +46,7 @@ ArithmeticOperator:
 
 ```
 
-A parameter's name (e.g., p1) being evaluated as true if the parameter is set (regardless of the value), of false otherwise; or a parameter-value relation, evaluted as tre if the parameter is selected and satisfies the relation. This relation can be defined using a standar relation operators (e.g, p1>=100) or a wild card match (using the operator LIKE), if the parameter is a strig, with ' * ' meaning zero or more characters and '?' meaning one character (e.g, p3 LIKE 'test_*'). A *predicate* is a combination of one or more ters and dependencies joines by the logical operators NOT, AND, and OR. Parentheses are allowed in order to specify the operator priority. In what follows, we describe the IDL notation of each type of decepedency:
+A parameter's name (e.g., p1) being evaluated as true if the parameter is set (regardless of the value), of false otherwise; or a parameter-value relation, evaluated as true if the parameter is selected and satisfies the relation. This relation can be defined using a standard relation operators (e.g, p1>=100) or a wild card match (using the operator LIKE), if the parameter is a string, with ' * ' meaning zero or more characters and '?' meaning one character (e.g, p3 LIKE 'test_*'). A *predicate* is a combination of one or more terms and dependencies joins by the logical operators NOT, AND, and OR. Parentheses are allowed in order to specify the operator priority. In what follows, we describe the IDL notation of each type of dependency:
 
 
 ### **Requires:**
@@ -57,19 +57,19 @@ A parameter's name (e.g., p1) being evaluated as true if the parameter is set (r
 ```
 
 ###  **Or:**
-This type of dependency is expressed using the keyword "Or" followed by a list of two or more predicates placed inside parentheses: "Or(predicate, predicate [, ...]);". The depedency is satisfied if at least one of the predicates evaluates to true. Two examples follow. Dependency in line 1, for instance, specifies that valid invocations should include at least one of the parameters p1, p2 or p3
+This type of dependency is expressed using the keyword "Or" followed by a list of two or more predicates placed inside parentheses: "Or(predicate, predicate [, ...]);". The dependency is satisfied if at least one of the predicates evaluates to true. Two examples follow. Dependency in line 1, for instance, specifies that valid invocations should include at least one of the parameters p1, p2 or p3
 ```
 1. Or(p1, p2, p3);
 2. Or(p1, p3 AND p5, p6=='B');
 ```
 ### **OnlyOne:**
-These dependencies are specified using the keyword "OnlyOne" followed by a list of two or more predicates placed inside parantheses: "OnlyOne(predicate, predicta [, ...]);". The depedency is satisfied if one, and only one of the predicates evalues to true. Examples of this dependency are shown below. The dependency in line 1, for example, indaciates that valid invocations should be include either the parameter p1 or the parameter p2 with value 'B', but not booth at the same time.
+These dependencies are specified using the keyword "OnlyOne" followed by a list of two or more predicates placed inside parentheses: "OnlyOne(predicate, predicate[, ...]);". The dependency is satisfied if one, and only one of the predicates values is true. Examples of this dependency are shown below. The dependency in line 1, for example, indicates that valid invocations should be included either the parameter p1 or the parameter p2 with value 'B', but not booth at the same time.
 ```
 1. OnlyOne(p1, p2=='B');
 2. OnlyOne(p1 Or p2, p3 AND (p4 OR p5);
 ```
 ### **AllOrNone**:
-This type of depedency is specified using the keword "AllOrNone" followed by a list of two or more predicates placed inside parentheses: "AllOrNone(predicate, predicate [, ...]);". The dependency is satasfied if either all the predicates evaluate to true, or all of them evaluate to false. The dependency in line 1 below, for instance,indicates that valid calls are those including either the parameter p1 and p2 with value true, or converrsely, those not including the parameter p1 and p2 with value true, or conversely, those not including the parameter p1 and not in including p2 with value true.
+This type of dependency is specified using the keyword "AllOrNone" followed by a list of two or more predicates placed inside parentheses: "AllOrNone(predicate, predicate [, ...]);". The dependency is satisfied if either all the predicates evaluate to true, or all of them evaluate to false. The dependency in line 1 below, for instance, indicates that valid calls are those including either the parameter p1 and p2 with value true, or conversely, those not including the parameter p1 and p2 with value true, or conversely, those not including the parameter p1 and not in including p2 with value true.
 ```
 1. AllOrNone(p1, p2==true);
 2. AllOrNone(p1 AND p2, p3 LIKE 'test_*' OR p4<10);
