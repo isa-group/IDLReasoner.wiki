@@ -146,6 +146,8 @@ This method will say if a parameter is or is not a dead parameter with a boolean
 ```java
 analyzer.isDeadParameter("p1");
 ```
+You can see examples of this method in our [Examples section](https://github.com/isa-group/IDLReasoner/wiki/Examples#isdeadparameter)
+
 ### isFaleOptional
 
 This method will say if a parameter, that assumes that the parameter is optional in the Api Specification, is or not a false optional with a boolean. A parameter is false optional if it is required (it must be included in all API calls to satisfy inter-parameter dependencies) despite being defined as optional.
@@ -153,6 +155,7 @@ This method will say if a parameter, that assumes that the parameter is optional
 ```java
 analyzer.isFalseOptional("p1");
 ```
+You can see examples of this method in our [Examples section](https://github.com/isa-group/IDLReasoner/wiki/Examples#isfaleoptional)
 
 ### isValidIDL
 
@@ -161,6 +164,8 @@ This operation will return a boolean indicating whether the API specification is
 ```java
 analyzer.isValidIDL();
 ```
+You can see examples of this method in our [Examples section](https://github.com/isa-group/IDLReasoner/wiki/Examples#isvalididl)
+
 ### validRequest
 
 This method uses a HashMap<String, String>, where the key is the parameter and the value the parameter's value to indicate if the request is valid or not with a boolean. A request is valid if it satisfies all the dependencies of the IDL specification.
@@ -170,6 +175,8 @@ This method uses a HashMap<String, String>, where the key is the parameter and t
     request.put("p1", "false");
     analyzer.validRequest(request)
 ```
+You can see examples of this method in our [Examples section](https://github.com/isa-group/IDLReasoner/wiki/Examples#validrequest)
+
 
 ### validPartialRequest
 
@@ -180,6 +187,7 @@ This operation is analogous to the previous one but the input request is partial
     partialRequest.put("p1", "not boolean");
     analyzer.validPartialRequest(partialRequest);
 ```
+You can see examples of this method in our [Examples section](https://github.com/isa-group/IDLReasoner/wiki/Examples#validpartialrequest)
 
 ## Configuration
 
