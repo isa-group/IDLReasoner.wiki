@@ -2,6 +2,17 @@
 
 All tests will be done with the [OAS_test_suite.yaml](https://github.com/isa-group/IDLReasoner/blob/master/src/test/resources/OAS_test_suite.yaml) specification
 
+## Index
+
+* [isDeadParameter](https://github.com/isa-group/IDLReasoner/wiki/Examples#isdeadparameter)
+* [isFalseOptional](https://github.com/isa-group/IDLReasoner/wiki/Examples#isFaleOptional)
+* [isValidIDL-Not Valid](https://github.com/isa-group/IDLReasoner/wiki/Examples#not-valid)
+* [isValidIDL-Valid](https://github.com/isa-group/IDLReasoner/wiki/Examples#valid)
+* [validRequest-Valid](https://github.com/isa-group/IDLReasoner/wiki/Examples#valid-request)
+* [validRequest-Not Valid](https://github.com/isa-group/IDLReasoner/wiki/Examples#not-valid-request)
+* [validPartialRequest-Valid](https://github.com/isa-group/IDLReasoner/wiki/Examples#valid-1)
+* [validPartialRequest-Not Valid](https://github.com/isa-group/IDLReasoner/wiki/Examples#not-valid-1)
+
 ## isDeadParameter
 
 ### IDL file:
